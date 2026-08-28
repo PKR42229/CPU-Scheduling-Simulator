@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="top-header glass-card">
+            <div class="brand-area">
+                <div class="brand-mark" aria-hidden="true">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <div>
+                    <p class="eyebrow">Operating Systems Lab</p>
+                    <h1>CPU Scheduling Simulator</h1>
+                    <p class="subtitle">Clean visualization of classic CPU scheduling algorithms</p>
+                    <div class="header-pills">
+                        <span>FCFS</span>
+                        <span>SJF</span>
+                        <span>Priority</span>
+                        <span>Round Robin</span>
+                    </div>
+                </div>
+            </div>
+            <div class="algorithm-panel">
+                <div>
+                    <label for="algorithm"><i class="fa-solid fa-code-branch"></i> Algorithm</label>
+                    <select id="algorithm" class="premium-select">
+                        <option value="FCFS">FCFS</option>
+                        <option value="SJF_NP">SJF Non Preemptive</option>
+                        <option value="SJF_P">SJF Preemptive</option>
+                        <option value="PRIORITY_NP">Priority Non Preemptive</option>
+                        <option value="PRIORITY_P">Priority Preemptive</option>
+                        <option value="RR">Round Robin</option>
+                    </select>
+                    <p id="algorithmDesc" class="algo-desc">First Come First Serve - Execute processes in arrival order</p>
+                </div>
+                <div id="quantumWrap" class="quantum-wrap hidden">
+                    <label for="timeQuantum"><i class="fa-solid fa-clock"></i> Time Quantum</label>
+                    <input id="timeQuantum" type="number" min="1" value="2">
+                </div>
+            </div>
+        </header>
+
+        <section class="grid-layout">
+            <div class="glass-card input-card">
+                <div class="section-title">
+                    <div>
+                        <p class="eyebrow">Input</p>
+                        <h2><i class="fa-solid fa-table-list"></i> Process Details</h2>
+                    </div>
+                    <div class="process-count">
+                        <label for="processCount">Processes</label>
+                        <input id="processCount" type="number" min="1" max="20" value="5">
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button id="generateBtn" class="btn primary" type="button"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate</button>
+                    <button id="runBtn" class="btn success" type="button"><span class="spinner hidden" id="runSpinner"></span><i class="fa-solid fa-play"></i> Run Simulation</button>
+                    <button id="sampleBtn" class="btn" type="button"><i class="fa-solid fa-database"></i> Load Sample Data</button>
+                    <button id="resetBtn" class="btn ghost" type="button"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                </div>
+
+                <div id="message" class="message"></div>
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>PID</th>
+                                <th>Arrival Time</th>
+                                <th>Burst Time</th>
+                                <th>Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody id="processBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="glass-card metrics-card">
+                <div class="section-title compact">
+                    <div>
+                        <p class="eyebrow">Results</p>
+                        <h2><i class="fa-solid fa-chart-simple"></i> Performance Summary</h2>
+                    </div>
+                    <span class="status-pill">Ready</span>
+                </div>
+                <div class="metric-grid">
+                    <div class="metric">
+                        <span><i class="fa-solid fa-hourglass-half"></i> Avg Waiting Time</span>
+                        <strong id="avgWaiting">0.00</strong>
+                    </div>
+                    <div class="metric">
+                        <span><i class="fa-solid fa-arrows-rotate"></i> Avg Turnaround Time</span>
+                        <strong id="avgTurnaround">0.00</strong>
+                    </div>
+                    <div class="metric">
+                        <span><i class="fa-solid fa-microchip"></i> CPU Utilization</span>
+                        <strong id="cpuUtil">0.00%</strong>
+                    </div>
+                    <div class="metric">
+                        <span><i class="fa-solid fa-gauge-high"></i> Throughput</span>
+                        <strong id="throughput">0.00</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card output-card">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">Output</p>
+                    <h2><i class="fa-solid fa-list-check"></i> Process Table</h2>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table class="data-table result-table">
+                    <thead>
+                        <tr>
+                            <th>PID</th>
+                            <th>Arrival Time</th>
+                            <th>Burst Time</th>
+                            <th>Priority</th>
+                            <th>Completion Time</th>
+                            <th>Waiting Time</th>
+                            <th>Turnaround Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultBody">
+                        <tr><td colspan="7" class="empty">Run a simulation to view results.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="glass-card gantt-card">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">Visualization</p>
+                    <h2><i class="fa-solid fa-timeline"></i> Gantt Chart</h2>
+                </div>
+            </div>
+            <div id="ganttLegend" class="legend"></div>
+            <div id="ganttChart" class="gantt-chart empty-chart">Run a simulation to generate the timeline.</div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
